@@ -1,0 +1,66 @@
+.verification-digits {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(8px, 2vw, 14px);
+    margin: 2px 0 6px;
+}
+
+.verification-digits input {
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 1px solid #d8cce2;
+    border-radius: 10px;
+    outline: 0;
+    background: #faf7fc;
+    color: #351057;
+    font: inherit;
+    font-size: clamp(1.3rem, 5vw, 1.9rem);
+    font-weight: 700;
+    text-align: center;
+    caret-color: #67349a;
+}
+
+.verification-digits input:focus {
+    border-color: #67349a;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgb(103 52 154 / 15%);
+}
+
+.resend-form {
+    margin-top: 20px;
+    color: #766781;
+    font-size: 0.86rem;
+    text-align: center;
+}
+
+.resend-form p {
+    margin: 0;
+}
+
+.resend-form button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #67349a;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.resend-form button:disabled {
+    color: #9b90a4;
+    cursor: not-allowed;
+    text-decoration: none;
+}
+
+.resend-countdown {
+    display: block;
+    min-height: 1.5em;
+    margin-top: 6px;
+    color: #766781;
+    font-size: 0.78rem;
+}

@@ -1,0 +1,248 @@
+/* Center the sign-up card on a readable overlay above the page background. */
+.page-shell.signup-page {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 100vh;
+    min-height: 100dvh;
+    grid-template-rows: 58px minmax(0, 1fr) auto;
+}
+
+.signup-page .site-header {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    height: 58px;
+    min-height: 58px;
+    padding-inline: clamp(18px, 4vw, 42px);
+    background: var(--purple);
+}
+
+.signup-page .brand {
+    display: inline-block;
+    color: #f2eafb;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.signup-page .brand:focus-visible {
+    outline: 2px solid var(--purple);
+    outline-offset: 4px;
+}
+
+.signup-main {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: safe center;
+    gap: 24px;
+    min-height: 0;
+    padding: 34px 24px;
+    overflow-y: auto;
+    isolation: isolate;
+}
+
+.signup-main::before,
+.signup-main::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    content: "";
+}
+
+.signup-main::after {
+    background: rgb(255 255 255 / 68%);
+}
+
+.signup-main > h1 {
+    margin: 0;
+    color: var(--purple);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(1.55rem, 2.7vw, 2.2rem);
+    line-height: 1.2;
+    text-align: center;
+}
+
+/* Account fields and role label. */
+.signup-card {
+    width: min(840px, 100%);
+    padding: 40px clamp(28px, 5vw, 56px) 28px;
+    border-radius: 22px;
+    background: rgb(168 139 200 / 97%);
+    box-shadow: 0 12px 28px rgb(50 24 73 / 24%);
+}
+
+.signup-card h2 {
+    margin: 0 0 12px;
+    color: var(--light-lilac);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.9rem;
+    text-align: center;
+}
+
+/* Keeps the chosen role visible while the account is being created. */
+.signup-card .selected-role {
+    margin: 0 0 24px;
+    color: var(--deep-purple);
+    font-size: 0.88rem;
+    text-align: center;
+}
+
+.signup-card .selected-role a {
+    color: var(--deep-purple);
+    font-weight: 600;
+    text-underline-offset: 2px;
+}
+
+/* Use two columns on desktop; the media rule below changes this on phones. */
+.signup-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 28px;
+    row-gap: 18px;
+}
+
+.signup-field {
+    display: grid;
+    gap: 6px;
+    color: var(--deep-purple);
+    font-size: 0.88rem;
+}
+
+.signup-field input {
+    width: 100%;
+    min-width: 0;
+    height: 48px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 7px;
+    outline: 0;
+    background: var(--light-lilac);
+    color: var(--deep-purple);
+    font: inherit;
+    font-size: 0.95rem;
+}
+
+.signup-field input::placeholder {
+    color: #88789b;
+    opacity: 1;
+}
+
+.signup-field input:focus-visible {
+    outline: 2px solid var(--deep-purple);
+    outline-offset: 2px;
+}
+
+/* Submit and existing-account links span the form grid. */
+.signup-button {
+    min-width: 150px;
+    justify-self: center;
+    grid-column: 1 / -1;
+    min-height: 46px;
+    margin-top: 6px;
+    padding: 9px 30px;
+    border: 0;
+    border-radius: 24px;
+    background: var(--light-lilac);
+    color: var(--deep-purple);
+    cursor: pointer;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.05rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.signup-button:hover {
+    transform: translateY(-2px);
+    background: #fff;
+}
+
+.signup-button:focus-visible,
+.signin-prompt a:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+.signin-prompt {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--deep-purple);
+    font-size: 0.82rem;
+    text-align: center;
+}
+
+.signin-prompt a {
+    text-underline-offset: 2px;
+}
+
+/* Give each input the full row on smaller screens. */
+@media (max-width: 560px) {
+    .page-shell.signup-page {
+        height: auto;
+        min-height: 100vh;
+        min-height: 100dvh;
+        grid-template-rows: 58px 1fr auto;
+    }
+
+    .signup-main {
+        min-height: 0;
+        gap: 18px;
+        padding: 26px 16px;
+        overflow: visible;
+    }
+
+    .signup-card {
+        padding: 30px clamp(20px, 6vw, 36px) 24px;
+    }
+
+    .signup-form {
+        grid-template-columns: 1fr;
+        row-gap: 15px;
+    }
+
+    .signup-button,
+    .signin-prompt {
+        grid-column: 1;
+    }
+}
+
+/* Reduce vertical spacing on short desktop windows to keep the form visible. */
+@media (max-height: 620px) and (min-width: 561px) {
+    .signup-main {
+        justify-content: flex-start;
+        gap: 12px;
+        padding-block: 16px;
+    }
+
+    .signup-card {
+        padding-block: 18px;
+    }
+
+    .signup-card h2 {
+        margin-bottom: 10px;
+    }
+
+    .signup-form {
+        row-gap: 8px;
+    }
+
+    .signup-field input {
+        height: 42px;
+    }
+}
+
+@media (max-height: 620px) {
+    .page-shell.signup-page {
+        height: auto;
+        min-height: 100vh;
+        min-height: 100dvh;
+    }
+
+    .signup-main {
+        overflow: visible;
+    }
+}

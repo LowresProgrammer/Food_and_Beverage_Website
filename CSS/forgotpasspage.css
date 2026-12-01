@@ -1,0 +1,219 @@
+.recovery-page {
+    --recovery-purple: #67349a;
+    --recovery-deep: #351057;
+    --recovery-muted: #766781;
+    grid-template-rows: 68px minmax(0, 1fr) 46px;
+    background: #fffdfb;
+}
+
+.recovery-brand {
+    display: flex;
+    align-items: center;
+    padding: 0 clamp(22px, 6vw, 84px);
+    background: var(--recovery-purple);
+}
+
+.recovery-brand a {
+    color: #fff;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+}
+
+.recovery-main {
+    display: grid;
+    place-items: center;
+    padding: 40px 20px;
+    background:
+        radial-gradient(ellipse at 85% 10%, rgb(103 52 154 / 8%), transparent 36%),
+        #fffdfb;
+}
+
+.recovery-card {
+    width: min(100%, 560px);
+    padding: clamp(28px, 5vw, 54px);
+    border: 1px solid #eadff1;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 18px 48px rgb(53 16 87 / 10%);
+}
+
+.recovery-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 24px;
+    color: var(--recovery-purple);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.recovery-back:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.recovery-card h1 {
+    margin: 0;
+    color: var(--recovery-deep);
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(1.8rem, 4vw, 2.45rem);
+    line-height: 1.2;
+}
+
+.recovery-description {
+    margin: 12px 0 26px;
+    color: var(--recovery-muted);
+    font-size: 0.94rem;
+    line-height: 1.7;
+}
+
+.recovery-message {
+    margin: 0 0 18px;
+    padding: 12px 14px;
+    border: 1px solid #d8c8e7;
+    border-radius: 8px;
+    background: #f6f0fb;
+    color: var(--recovery-deep);
+    font-size: 0.87rem;
+    line-height: 1.5;
+}
+
+.recovery-message.error {
+    border-color: #efc4c4;
+    background: #fff1f1;
+    color: #8b2525;
+}
+
+.recovery-form {
+    display: grid;
+    gap: 18px;
+}
+
+.recovery-field {
+    display: grid;
+    gap: 8px;
+    color: #39264b;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.recovery-field input {
+    width: 100%;
+    min-height: 52px;
+    padding: 0 15px;
+    border: 1px solid #d8cce2;
+    border-radius: 8px;
+    outline: 0;
+    background: #fff;
+    color: #2f1c41;
+    font: inherit;
+    font-size: 0.94rem;
+    font-weight: 400;
+}
+
+.recovery-field input::placeholder {
+    color: #988ca2;
+}
+
+.recovery-field input:focus {
+    border-color: var(--recovery-purple);
+    box-shadow: 0 0 0 3px rgb(103 52 154 / 15%);
+}
+
+.recovery-button {
+    min-height: 52px;
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--recovery-purple);
+    color: #fff;
+    font: inherit;
+    font-size: 0.96rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 150ms ease, transform 150ms ease;
+}
+
+.recovery-button:hover {
+    background: #51247d;
+}
+
+.recovery-button:active {
+    transform: translateY(1px);
+}
+
+.recovery-button:disabled {
+    opacity: 0.72;
+    cursor: wait;
+}
+
+.recovery-button:focus-visible,
+.resend-form button:focus-visible,
+.password-visibility:focus-visible {
+    outline: 3px solid #b18bd0;
+    outline-offset: 3px;
+}
+
+.recovery-page .site-footer {
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px clamp(22px, 6vw, 84px);
+    border-top: 1px solid #eee7f2;
+    color: #71647b;
+    font-size: 0.72rem;
+}
+
+.recovery-page .site-footer nav {
+    display: flex;
+    gap: clamp(12px, 2vw, 26px);
+}
+
+.recovery-page .site-footer a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.recovery-page .site-footer a:hover {
+    color: var(--recovery-purple);
+    text-decoration: underline;
+}
+
+@media (max-width: 560px) {
+    .recovery-page {
+        grid-template-rows: 60px minmax(0, 1fr) auto;
+    }
+
+    .recovery-brand {
+        padding-inline: 20px;
+    }
+
+    .recovery-brand a {
+        font-size: 1.45rem;
+    }
+
+    .recovery-main {
+        padding: 28px 16px;
+    }
+
+    .recovery-card {
+        padding: 25px 21px;
+        border-radius: 14px;
+    }
+
+    .recovery-page .site-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 12px 20px;
+    }
+
+    .recovery-page .site-footer nav {
+        flex-wrap: wrap;
+    }
+}
